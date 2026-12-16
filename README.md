@@ -1,63 +1,73 @@
-# TripCraft ✈️
+# ✈️ TripCraft
 
-An AI-powered trip planner. Enter a destination, start date, number of days and budget, and TripCraft builds a complete plan: a day-by-day itinerary, weather-based packing list, budget estimate, local rules and useful phrases.
+An AI-powered trip planner built with React, Tailwind CSS and the Gemini API. Users enter a destination, start date, number of days and budget, and TripCraft builds a complete plan: a day-by-day itinerary, a weather-based packing list, a budget estimate, local rules and useful phrases.
 
 **Live demo:** coming soon
 
-## Features
+## ✨ Features
 
-- **AI itinerary:** a day-wise timeline of activities, generated with the Gemini API
-- **Weather-aware packing list:** the start date decides the month, and the packing list matches the expected weather (for example, raincoat for monsoon, thermals for cold)
-- **Weather summary:** expected temperature range and conditions for the travel month
-- **Budget estimate:** rough cost split for stay, food, local transport and activities, in INR
-- **Local rules and essentials:** laws and customs, dress code, permits, safety tips and scams to avoid
-- **Useful local phrases:** key phrases in the local language with pronunciation
-- **Packing checklist:** tick items off, with a progress bar and saved state
-- **My trips:** save up to 10 trips and switch between them
-- **Share:** copy the whole trip as text, or print it and save it as a PDF
-- **Responsive design:** works on phones, tablets and desktops
+- AI-generated day-wise itinerary shown as a clean timeline.
+- Weather-aware packing list: the start date decides the month, so the list changes with the season (raincoat for monsoon, thermals for cold).
+- Weather summary with the expected temperature range for the travel month.
+- Estimated budget split into stay, food, local transport and activities, in INR.
+- Local rules and essentials: laws and customs, dress code, permits, safety tips and scams to avoid.
+- Useful local phrases with pronunciation written in English letters.
+- Packing checklist with a progress bar, and ticked items are saved.
+- My trips: save up to 10 trips and switch between them.
+- Copy the whole trip as text, or print it and save it as a PDF.
+- Loading skeleton, friendly error messages and a responsive layout for phones and desktops.
 
-## Tech stack
+## 🛠️ Tech Stack
 
-- **Frontend:** React, Vite, Tailwind CSS
-- **Backend:** Node.js, Express
-- **AI:** Google Gemini API
-- **Storage:** browser localStorage
-- **Tooling:** ESLint, Git
+| Technology | Purpose |
+|---|---|
+| React + Vite | Component-based UI and fast development setup |
+| Tailwind CSS | Responsive styling and layout |
+| Node.js + Express | Small backend that keeps the API key secret |
+| Gemini API | Generates the trip plan as structured JSON |
+| localStorage | Saves trips and packing progress in the browser |
+| ESLint + Git | Code quality and version control |
 
-## How it works
+## 🔐 How It Works
 
-The browser never talks to the AI directly. It sends the trip details to a small Express server, and the server calls the Gemini API with a secret key stored in an environment variable. This keeps the API key out of the frontend code. The server also retries automatically when the AI is temporarily busy.
+The browser never talks to the AI directly. It sends the trip details to an Express server, and the server calls the Gemini API using a secret key stored in an environment variable. This keeps the API key out of the frontend code. The server also retries automatically when the AI is temporarily busy.
 
-## Getting started
+## 📁 Project Structure
 
-### Prerequisites
+```
+tripcraft/
+├── server/
+│   └── index.js          # Express server and Gemini prompt
+├── src/
+│   ├── components/       # Timeline, BudgetCard, PackingList, WeatherCard, ...
+│   ├── utils/            # API call, storage helpers, trip text builder
+│   ├── App.jsx
+│   └── main.jsx
+└── package.json
+```
 
-- Node.js 18 or higher
-- A Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
+## 🚀 Installation
 
-### Installation
+1. Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/shiprasonal/tripcraft.git
 cd tripcraft
 npm install
 ```
 
-### Environment variables
+2. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
-Create a `.env` file in the project root:
+3. Create a `.env` file in the project root:
 
 ```
 GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-`GEMINI_MODEL` is optional. Model names change over time, so check the Gemini API documentation if you get a "model not found" error.
+`GEMINI_MODEL` is optional. Model names change over time, so check the Gemini API documentation if you see a "model not found" error.
 
-### Run the app
-
-Start the backend and the frontend in two separate terminals:
+4. Start the backend and the frontend in two separate terminals:
 
 ```bash
 npm run server
@@ -67,24 +77,34 @@ npm run server
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser.
+5. Open `http://localhost:5173` in your browser.
 
-## Project structure
+## 🔎 How to Use
 
-```
-tripcraft/
-├── server/
-│   └── index.js          # Express server and Gemini prompt
-├── src/
-│   ├── components/       # UI cards: Timeline, BudgetCard, PackingList, ...
-│   ├── utils/            # API call, storage helpers, trip text builder
-│   ├── App.jsx
-│   └── main.jsx
-└── package.json
-```
+1. Type a destination, for example Goa or Manali.
+2. Pick a start date, the number of days and your budget.
+3. Click **Plan my trip** and wait a few seconds for the AI.
+4. Explore the weather, timeline, budget, packing list, local rules and phrases.
+5. Use **Copy trip** or **Print / Save as PDF** to share the plan.
 
-## Notes
+## ⚠️ Notes
 
-- Trip plans, budgets, rules and phrases are AI-generated. They are meant as guidance, so please verify details with official sources before you travel.
+- Plans, budgets, rules and phrases are AI-generated guidance. Please verify details with official sources before you travel.
 - Budget estimates are rough, for one person, and do not include travel to and from the destination.
 - Never commit your `.env` file. It is listed in `.gitignore`.
+
+## 💡 What I Learned
+
+- Building a small Express backend so the API key never reaches the browser.
+- Writing prompts that make an AI return structured JSON, and handling busy or failed responses with retries.
+- Managing state in React and saving data with localStorage.
+- Designing a responsive UI with Tailwind CSS, including loading skeletons and print styles.
+- Using Git and GitHub, including keeping secrets out of a repository with `.gitignore`.
+
+## 👩‍💻 Author
+
+Shipra Sonal
+
+[GitHub](https://github.com/shiprasonal) · [LinkedIn](https://www.linkedin.com/in/shipra-sonal-554a50258)
+
+⭐ If you find this project interesting, feel free to explore the repository!
