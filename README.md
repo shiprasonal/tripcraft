@@ -2,7 +2,9 @@
 
 An AI-powered trip planner built with React, Tailwind CSS and the Gemini API. Users enter a destination, start date, number of days and budget, and TripCraft builds a complete plan: a day-by-day itinerary, a weather-based packing list, a budget estimate, local rules and useful phrases.
 
-**Live demo:** coming soon
+**Live demo:** [tripcraft-ai-drab.vercel.app](https://tripcraft-ai-drab.vercel.app/)
+
+> The backend runs on a free Render instance, so the first request after a period of inactivity can take 30 to 60 seconds while it wakes up.
 
 ## ✨ Features
 
